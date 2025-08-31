@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Subskrypcja CardioDigest</title></head>
+  <body>
+    <h3>Zapisz się na newsletter CardioDigest</h3>
+    <form id="signup-form">
+      <label>Email: <input type="email" name="email" required></label><br>
+      <label>Imię: <input type="text" name="name"></label><br>
+      <button type="submit">Zapisz się</button>
+    </form>
+    <script>
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const payload = { email: data.get('email'), name: data.get('name') };
+      await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      alert('Dziękujemy! Sprawdź swoją skrzynkę aby potwierdzić subskrypcję.');
+    });
+    </script>
+  </body>
+</html>
